@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container text-center mt-5">
+
+<h1 class="display-4 fw-bold">
+{{ evento.nombre }}
+</h1>
+
+<p class="text-secondary">{{ evento.descripcion }}</p>
+
+<p>📅 {{ evento.fecha }} | 📍 {{ evento.lugar }}</p>
+
+<a href="/inscripcion" class="btn btn-main mt-3">Registrarme</a>
+
+</div>
+
+<!-- PONENTES -->
+<div class="container mt-5">
+<h3 class="mb-4">Ponentes</h3>
+
+<div class="row g-4">
+{% for p in ponentes %}
+<div class="col-md-3">
+<div class="glass p-4 text-center">
+<div style="font-size:2rem">{{ p.emoji }}</div>
+<h6 class="mt-2">{{ p.nombre }}</h6>
+<small class="text-secondary">{{ p.rol }}</small>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+
+<!-- AGENDA -->
+<div class="container mt-5 mb-5">
+<h3 class="mb-4">Agenda</h3>
+
+<div class="glass p-4">
+{% for a in agenda %}
+<p><strong>{{ a.hora }}</strong> - {{ a.actividad }}</p>
+{% endfor %}
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="glass p-5 mx-auto" style="max-width:600px;">
+
+<h3 class="mb-4 text-center">Registro</h3>
+
+<form method="POST">
+
+<input class="form-control mb-3" name="nombre" placeholder="Nombre" required>
+
+<input class="form-control mb-3" name="apellido" placeholder="Apellido" required>
+
+<input class="form-control mb-3" type="email" name="email" placeholder="Correo" required>
+
+<select name="tipo_entrada" class="form-select mb-3">
+<option>General</option>
+<option>Premium</option>
+<option>Estudiante</option>
+</select>
+
+<button class="btn btn-main w-100">Confirmar</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}
